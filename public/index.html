@@ -293,7 +293,7 @@ tr:hover td{background:var(--gray-bg)}
   <div class="modal modal-sm">
     <div class="modal-header"><div class="modal-title">🍾 Registrar cobro No Confirmado</div><button class="btn-close" onclick="cerrarModalNC()">✕</button></div>
     <div class="modal-body">
-      <label style="font-size:12px;color:var(--gray);display:block;margin-bottom:4px">Nº DE PROYECTO</label>
+      <label style="font-size:12px;color:var(--gray);display:block;margin-bottom:4px">Nº DE PROYECTO · opcional (déjalo vacío en salidas sin proyecto)</label>
       <input type="number" id="nc-f-numero" onchange="buscarProyectoNC()" style="width:100%;padding:10px;border:1.5px solid var(--gray-light);border-radius:8px;font-size:15px;outline:none">
       <div id="nc-f-proyecto-info" style="font-size:12px;margin:4px 0 12px;min-height:16px"></div>
       <label style="font-size:12px;color:var(--gray);display:block;margin-bottom:4px">CLIENTE</label>
@@ -1324,7 +1324,7 @@ async function guardarCobroNC(){
     importe:document.getElementById('nc-f-importe').value,
     metodo
   };
-  const falta=!body.numero_proyecto?'Falta el nº de proyecto':!body.cliente?'Falta el cliente':!(parseFloat(body.importe))?'Falta el importe':!metodo?'Elige la caja':'';
+  const falta=!body.cliente?'Falta el cliente':!(parseFloat(body.importe))?'Falta el importe':!metodo?'Elige la caja':'';
   if(falta){err.textContent=falta;err.style.display='block';return;}
   const btn=document.getElementById('nc-f-guardar');btn.disabled=true;
   try{
