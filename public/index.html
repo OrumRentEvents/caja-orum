@@ -1594,8 +1594,10 @@ function imprimirCaja(caja){
   const nombreCaja=caja==='marbella'?'Marbella':'Monda';
   const metodoEf=caja==='marbella'?'efectivo-marbella':'efectivo-monda';
   const metodoTpv=caja==='marbella'?'tpv-marbella':'tpv-monda';
-  const efFacts=facturas.filter(f=>estado[String(f.id)]?.metodo===metodoEf);
-  const tpvFacts=facturas.filter(f=>estado[String(f.id)]?.metodo===metodoTpv);
+  // metodoBase(): las fianzas aplicadas (fianza-efectivo-marbella...) cuentan
+  // como su método normal, igual que en calcTotales() y en el cierre.
+  const efFacts=facturas.filter(f=>metodoBase(estado[String(f.id)]?.metodo)===metodoEf);
+  const tpvFacts=facturas.filter(f=>metodoBase(estado[String(f.id)]?.metodo)===metodoTpv);
   const totalEf=efFacts.reduce((s,f)=>s+(f.total_pagado||f.importe||0),0);
   const totalTpv=tpvFacts.reduce((s,f)=>s+(f.total_pagado||f.importe||0),0);
   const retiradas=retiradaActual[caja]||[];
@@ -1603,7 +1605,7 @@ function imprimirCaja(caja){
   const saldoAnt=saldos[caja]?.efectivo_final||0;
   const filas=[...efFacts,...tpvFacts].map(f=>{
     const reg=estado[String(f.id)];
-    const metNombre=reg?.metodo==='efectivo-marbella'?'Ef. Marbella':reg?.metodo==='efectivo-monda'?'Ef. Monda':reg?.metodo==='tpv-marbella'?'TPV Marbella':reg?.metodo==='tpv-monda'?'TPV Monda':reg?.metodo||'—';
+    const metNombre=(METODOS.find(x=>x.id===reg?.metodo)?.nombre)||reg?.metodo||'—';
     const numOp=reg?.numOp||reg?.num_operacion||'';
     return`<tr><td>${f.numero||f.id}</td><td>${f.cliente||'—'}</td><td>${f.fecha_pago||'—'}</td><td style="text-align:right">${fmt(f.total_pagado||f.importe||0)}</td><td>${metNombre}</td><td>${numOp||'—'}</td></tr>`;
   }).join('');
